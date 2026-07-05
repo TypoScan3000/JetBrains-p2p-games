@@ -10,8 +10,8 @@ import org.apache.commons.codec.digest.DigestUtils
 /**
  * Created by user on 8/2/16.
  *
- * class descripts stack of plays:
- * plays stack untill someone verifies cards on top of the stack
+ * class describes stack of plays:
+ * plays stack until someone verifies cards on top of the stack
  */
 
 class PlayStack(val deckSize: Int) {
@@ -35,12 +35,12 @@ class PlayStack(val deckSize: Int) {
 
     /**
      * Check whether adding phase is completed,
-     * revealing cards might me in process
+     * revealing cards might be in process
      */
     fun isInRevealPhase(): Boolean = verificationCard != -1
 
     /**
-     * Check, that Reveal Phase has ended (we got enctrypted
+     * Check, that Reveal Phase has ended (we got encrypted
      * messages for all entries created on adding phase)
      */
     fun isFinished(): Boolean = claims.size > 0 && claims.size == encrypts.size && isInRevealPhase()
@@ -66,7 +66,7 @@ class PlayStack(val deckSize: Int) {
      */
     fun registerAddCards(user: User, count: BetCount, hashes: List<String>) {
         if (count.size != hashes.size) {
-            throw GameExecutionException("Number of hashes in comitment doesn't" +
+            throw GameExecutionException("Number of hashes in commitment doesn't" +
                     " correspond to claimed BetCount")
         }
         claims.add(Claim(user, count, hashes))
@@ -130,7 +130,7 @@ class PlayStack(val deckSize: Int) {
         }
         val hash = DigestUtils.sha256Hex(response)
         if (hash != claims.last().hashes[verificationCard]) {
-            throw GameExecutionException("Invalid card revealed during verificatoin")
+            throw GameExecutionException("Invalid card revealed during verification")
         }
     }
 
@@ -165,9 +165,9 @@ class PlayStack(val deckSize: Int) {
     }
 
     /**
-     * register next enccrypt and put it on top of the stack
+     * register next encrypt and put it on top of the stack
      *
-     * @param encrypt - list of encrypted messaged correspondint
+     * @param encrypt - list of encrypted messages corresponding
      * to hashes sent in adding phase
      */
     fun registerEncrypt(encrypt: List<String>) {

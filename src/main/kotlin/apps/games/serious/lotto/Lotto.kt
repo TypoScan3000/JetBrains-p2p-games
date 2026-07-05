@@ -120,7 +120,7 @@ class Lotto(chat: Chat, group: Group, gameID: String, val ticketSize: Int = 5, v
     }
 
     /**
-     * Don's say anything if didn't win
+     * Don't say anything if didn't win
      */
     override fun getFinalMessage(): String {
         if (ticket.win()) {

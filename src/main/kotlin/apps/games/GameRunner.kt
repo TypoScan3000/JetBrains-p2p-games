@@ -110,7 +110,7 @@ class GameRunner<T>(val game: Game<T>, val maxRetires: Int = 5) : Callable<T> {
     }
 
     /**
-     * deligate endGameMessage to game.
+     * delegate endGameMessage to game.
      */
     fun processEndGame(msg: GameMessageProto.GameEndMessage) {
         synchronized(game) {

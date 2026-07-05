@@ -29,7 +29,7 @@ class RoundLogger(val N: Int, val deckSize: Int, val shuffledDeck: ShuffledDeck)
      * @param cardID - position in shuffled deck
      * @param key - key
      * @return position of decrypted card in
-     * original deck (-1 if abscent)
+     * original deck (-1 if absent)
      */
     fun registerCardKey(userID: Int, cardID: Int, key: BigInteger): Int {
         if (keyMap[userID][cardID] == null) {
@@ -44,7 +44,7 @@ class RoundLogger(val N: Int, val deckSize: Int, val shuffledDeck: ShuffledDeck)
     }
 
     /**
-     * Check if current playerId - firs playerId
+     * Check if current playerId - first playerId
      * in the new stack
      */
     fun isNewStack() = currentStack.isNewStack()
@@ -65,13 +65,13 @@ class RoundLogger(val N: Int, val deckSize: Int, val shuffledDeck: ShuffledDeck)
      * @param user - actor, that played cards
      * @param count - BetCount of cards played
      * @param claim - claimed Pip of all cards
-     * @param hashes - hashesh of cards played
+     * @param hashes - hashes of cards played
      */
     fun registerAddPlayHashes(user: User, count: BetCount,
                               claim: Pip = Pip.UNKNOWN,
                               hashes: List<String>) {
         if (hashes.size != count.size) {
-            throw GameExecutionException("Number of hashes in comitment doesn't" +
+            throw GameExecutionException("Number of hashes in commitment doesn't" +
                     " correspond to claimed BetCount")
         }
         if (isNewStack()) {
@@ -181,8 +181,8 @@ class RoundLogger(val N: Int, val deckSize: Int, val shuffledDeck: ShuffledDeck)
     /**
      * Verify, that all plays of this stack are consistent.
      * Only hashes and card ownership is checked. Player order
-     * is enforced by design: if al least one playerId is not cheating
-     * his game will crush due to unexpected message
+     * is enforced by design: if at least one playerId is not cheating
+     * his game will crash due to unexpected message
      *
      * @param userList - list of all users, who participate in the game
      * @param stack - stack to be verified
@@ -191,7 +191,7 @@ class RoundLogger(val N: Int, val deckSize: Int, val shuffledDeck: ShuffledDeck)
      * @param decoder - function that takes user and encrypted message
      * and returns decoded message for that user
      *
-     * @return true if all playes were consistent. Otherwise - returns false
+     * @return true if all plays were consistent. Otherwise - returns false
      */
     fun checkStack(userList: List<User>,
                    stack: PlayStack,
@@ -231,8 +231,8 @@ class RoundLogger(val N: Int, val deckSize: Int, val shuffledDeck: ShuffledDeck)
      * Calculate hash for user key set - used to
      * validate, that no cardID exchange cooperation was present
      * @param player - id of playerId, whose key hash is being calculated
-     * @return Sting - resulting hash. Null if current information is
-     * insuffitient to calculate requested hash
+     * @return String - resulting hash. Null if current information is
+     * insufficient to calculate requested hash
      */
     fun getUserKeysHash(player: Int): String? {
         if (keyMap[player].contains(null)) {

@@ -124,7 +124,7 @@ class Player(val position: Vector3, val direction: Vector3, handSize: Int, val I
     }
 
     /**
-     * get place, that selected cardID sould be put in
+     * get place, that selected cardID should be put in
      */
     fun getCardspace(): Vector3 {
         return cardSpaceHand.nextCardPosition()
@@ -164,7 +164,7 @@ class Hand(val position: Vector3, var MAX_HAND_SIZE: Int = 6, val direction: Vec
      * revealing it
      *
      * @param newCard - new cardID to be shown in place of revealed
-     * @return UNKNOWN cardID that now need's to be removed from table
+     * @return UNKNOWN cardID that now needs to be removed from table
      */
     @Synchronized fun replaceUnknownCard(newCard: CardGUI): CardGUI? {
         for (i in size - 1 downTo 0) {
@@ -182,7 +182,7 @@ class Hand(val position: Vector3, var MAX_HAND_SIZE: Int = 6, val direction: Vec
 
     /**
      * Replace card at given index with another card
-     * @param index - position of card to be replaces
+     * @param index - position of card to be replaced
      * @param newCard - card to be inserted
      *
      * @return old card to be removed
